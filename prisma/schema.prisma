@@ -1,0 +1,106 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CLIENTE
+  AGENCIA
+  ADMIN
+}
+
+enum CorridaStatus {
+  RASCUNHO
+  AGUARDANDO_PAGAMENTO
+  AGUARDANDO_ACEITE
+  CONFIRMADA
+  FINALIZADA
+  SEM_ACEITE
+}
+
+enum TipoServico {
+  TRANSLADO
+  PASSEIO_PRIVATIVO
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  whatsapp     String?
+  email        String    @unique
+  passwordHash String
+  role         UserRole
+  active       Boolean   @default(true)
+  agency       Agency?
+  corridas     Corrida[] @relation("ClienteCorridas")
+  createdAt    DateTime  @default(now())
+}
+
+model Agency {
+  id         String    @id @default(cuid())
+  name       String
+  userId     String    @unique
+  active     Boolean   @default(true)
+  user       User      @relation(fields: [userId], references: [id])
+  corridas   Corrida[] @relation("AgenciaCorridas")
+  createdAt  DateTime  @default(now())
+}
+
+model Passeio {
+  id          String   @id @default(cuid())
+  nome        String
+  descricao   String
+  ativo       Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model Veiculo {
+  id           String   @id @default(cuid())
+  nome         String
+  capacidade   Int
+  precoBase    Decimal  @db.Decimal(10, 2)
+  ativo        Boolean  @default(true)
+  createdAt    DateTime @default(now())
+}
+
+model Corrida {
+  id                   String         @id @default(cuid())
+  clienteId            String
+  agenciaId            String?
+  tipoServico          TipoServico
+  status               CorridaStatus  @default(RASCUNHO)
+  localSaida           String?
+  passeioId            String?
+  dataServico          DateTime?
+  adultos              Int            @default(0)
+  criancas             Int            @default(0)
+  observacoes          String?
+  valorTotal           Decimal        @db.Decimal(10, 2)
+  comissaoPlataforma   Decimal        @db.Decimal(10, 2)
+  repasseAgencia       Decimal        @db.Decimal(10, 2)
+  pagamentoAprovadoEm  DateTime?
+  aceiteExpiraEm       DateTime?
+  aceitaEm             DateTime?
+  createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
+  cliente              User           @relation("ClienteCorridas", fields: [clienteId], references: [id])
+  agencia              Agency?        @relation("AgenciaCorridas", fields: [agenciaId], references: [id])
+  itensVeiculo         CorridaVeiculo[]
+
+  @@index([status, aceiteExpiraEm])
+}
+
+model CorridaVeiculo {
+  id         String   @id @default(cuid())
+  corridaId  String
+  veiculoId  String
+  quantidade Int
+  precoUnit  Decimal  @db.Decimal(10, 2)
+  corrida    Corrida  @relation(fields: [corridaId], references: [id], onDelete: Cascade)
+
+  @@index([corridaId])
+}
