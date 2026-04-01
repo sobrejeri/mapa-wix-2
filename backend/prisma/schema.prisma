@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id       String    @id
+  nome     String
+  telefone String
+  email    String    @unique
+  reservas Reserva[]
+}
+
+model Veiculo {
+  id         String             @id
+  nome       String
+  capacidade Int
+  ativo      Boolean            @default(true)
+  precos     PrecoRotaVeiculo[]
+  reservas   Reserva[]
+}
+
+model Rota {
+  id      String             @id
+  origem  String
+  destino String
+  tipo    String
+  ativo   Boolean            @default(true)
+  precos  PrecoRotaVeiculo[]
+  reservas Reserva[]
+}
+
+model Adicional {
+  id      String            @id
+  nome    String
+  valor   Float
+  ativo   Boolean           @default(true)
+  reservas ReservaAdicional[]
+}
+
+model PrecoRotaVeiculo {
+  id        String  @id
+  rotaId    String
+  veiculoId String
+  valor     Float
+
+  rota      Rota    @relation(fields: [rotaId], references: [id])
+  veiculo   Veiculo @relation(fields: [veiculoId], references: [id])
+
+  @@unique([rotaId, veiculoId])
+}
+
+model Reserva {
+  id            String            @id
+  usuarioId     String
+  rotaId        String
+  veiculoId     String
+  data          DateTime
+  horario       String
+  passageiros   Int
+  bagagens      Int
+  observacoes   String?
+  subtotal      Float
+  sazonalidade  Float
+  total         Float
+  status        String
+  createdAt     DateTime          @default(now())
+
+  usuario       Usuario           @relation(fields: [usuarioId], references: [id])
+  rota          Rota              @relation(fields: [rotaId], references: [id])
+  veiculo       Veiculo           @relation(fields: [veiculoId], references: [id])
+  adicionais    ReservaAdicional[]
+}
+
+model ReservaAdicional {
+  reservaId   String
+  adicionalId String
+
+  reserva   Reserva   @relation(fields: [reservaId], references: [id])
+  adicional Adicional @relation(fields: [adicionalId], references: [id])
+
+  @@id([reservaId, adicionalId])
+}
