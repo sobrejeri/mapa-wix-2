@@ -1,0 +1,10 @@
+[
+  { "id": "price_for_jeri_buggy", "rotaId": "rota_for_jeri", "veiculoId": "veh_buggy", "valor": 420 },
+  { "id": "price_for_jeri_hilux", "rotaId": "rota_for_jeri", "veiculoId": "veh_hilux", "valor": 450 },
+  { "id": "price_for_jeri_sw4", "rotaId": "rota_for_jeri", "veiculoId": "veh_sw4", "valor": 520 },
+  { "id": "price_for_jeri_van", "rotaId": "rota_for_jeri", "veiculoId": "veh_van", "valor": 650 },
+  { "id": "price_jeri_for_buggy", "rotaId": "rota_jeri_for", "veiculoId": "veh_buggy", "valor": 420 },
+  { "id": "price_jeri_for_hilux", "rotaId": "rota_jeri_for", "veiculoId": "veh_hilux", "valor": 450 },
+  { "id": "price_jeri_for_sw4", "rotaId": "rota_jeri_for", "veiculoId": "veh_sw4", "valor": 520 },
+  { "id": "price_jeri_for_van", "rotaId": "rota_jeri_for", "veiculoId": "veh_van", "valor": 650 }
+]

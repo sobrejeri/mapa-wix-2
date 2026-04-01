@@ -1,0 +1,6 @@
+[
+  { "id": "veh_buggy", "nome": "Buggy", "capacidade": 4, "ativo": true },
+  { "id": "veh_hilux", "nome": "Hilux", "capacidade": 4, "ativo": true },
+  { "id": "veh_sw4", "nome": "SW4", "capacidade": 7, "ativo": true },
+  { "id": "veh_van", "nome": "Jardineira/Van", "capacidade": 12, "ativo": true }
+]

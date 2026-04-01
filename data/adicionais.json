@@ -1,0 +1,5 @@
+[
+  { "id": "add_cadeira", "nome": "Cadeira infantil", "valor": 20, "ativo": true },
+  { "id": "add_parada", "nome": "Parada extra", "valor": 30, "ativo": true },
+  { "id": "add_bagagem", "nome": "Bagagem excedente", "valor": 25, "ativo": true }
+]

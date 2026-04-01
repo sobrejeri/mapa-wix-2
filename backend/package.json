@@ -1,0 +1,9 @@
+{
+  "name": "giro-jeri-backend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "ts-node src/main.ts",
+    "build": "tsc -p tsconfig.json"
+  }
+}

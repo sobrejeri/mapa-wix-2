@@ -1,0 +1,16 @@
+[
+  {
+    "id": "rota_for_jeri",
+    "origem": "Aeroporto de Fortaleza",
+    "destino": "Jericoacoara",
+    "tipo": "padrao",
+    "ativo": true
+  },
+  {
+    "id": "rota_jeri_for",
+    "origem": "Jericoacoara",
+    "destino": "Aeroporto de Fortaleza",
+    "tipo": "padrao",
+    "ativo": true
+  }
+]
